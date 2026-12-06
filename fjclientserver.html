@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ROOT_PATH}}fjclientserver.css?v=23">
+    <script src="{{ROOT_PATH}}fjscript.js?v=18" defer></script>
+    <title>{{PAGE_TITLE}}</title>
+</head>
+<body>
+    <template id="login">
+        <main class="auth-page">
+            <section class="auth-card auth-card-login" aria-labelledby="login-title">
+                <div class="auth-brand">
+                    <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="Logo FJ">
+                    <span>FJ COURSE</span>
+                </div>
+
+                <div class="auth-heading">
+                    <p class="auth-eyebrow">Mulai belajar</p>
+                    <h1 id="login-title">Masuk ke akunmu</h1>
+                    <p>Lanjutkan persiapan UTBK dari mana kamu berhenti.</p>
+                </div>
+
+                <div class="login-layout">
+                    <div class="role-picker" role="group" aria-label="Pilih jenis akun">
+                        <button class="role-option" type="button" data-role="admin" aria-pressed="false">
+                            <span class="role-icon" aria-hidden="true">A</span>
+                            <span>
+                                <strong>ADMIN</strong>
+                                <small>Kelola materi dan pengguna</small>
+                            </span>
+                        </button>
+                        <div class="login-center">
+                            <p class="role-hint" data-role-hint>Pilih jenis akun untuk melanjutkan.</p>
+                            <form class="auth-form js-api-form login-form" action="{{ROOT_PATH}}konesi/login.php" method="post" data-login-form hidden>
+                                <div class="login-form-heading">
+                                    <span class="login-form-icon" data-login-icon aria-hidden="true">P</span>
+                                    <div>
+                                        <p class="auth-eyebrow">LOGIN</p>
+                                        <h2 data-login-title>Masuk sebagai pelajar</h2>
+                                    </div>
+                                </div>
+                                <p class="form-alert" role="alert" {{ERROR_HIDDEN}}>{{ERROR}}</p>
+                                <p class="form-status" data-form-message role="status" aria-live="polite">{{STATUS_MESSAGE}}</p>
+                                <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                                <input type="hidden" name="role" value="" data-role-input>
+
+                                <div class="form-field">
+                                    <label for="username">Nama pengguna</label>
+                                    <input id="username" name="username" type="text" placeholder="Masukkan nama pengguna" autocomplete="username" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="password">Password</label>
+                                    <input id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                                </div>
+
+                                <button class="auth-submit" type="submit">Masuk</button>
+                                <p class="auth-switch" data-register-link hidden>Belum punya akun? <a href="{{ROOT_PATH}}index.php?page=register">Daftar sekarang</a></p>
+                            </form>
+                        </div>
+                        <button class="role-option" type="button" data-role="student" aria-pressed="false">
+                            <span class="role-icon" aria-hidden="true">P</span>
+                            <span>
+                                <strong>PELAJAR</strong>
+                                <small>Belajar materi UTBK</small>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </template>
+
+    <template id="register">
+        <main class="auth-page">
+            <section class="auth-card auth-card-wide" aria-labelledby="register-title">
+                <div class="auth-brand">
+                    <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="Logo FJ">
+                    <span>FJ UTBK</span>
+                </div>
+
+                <div class="auth-heading">
+                    <p class="auth-eyebrow">Daftar pelajar</p>
+                    <h1 id="register-title">Buat akun baru</h1>
+                    <p>Lengkapi data dasar untuk mulai belajar dan mengikuti latihan UTBK.</p>
+                </div>
+
+                <form class="auth-form js-api-form" method="post" action="{{ROOT_PATH}}konesi/register_api.php" data-region-form>
+                    <p class="form-alert" role="alert" {{ERROR_HIDDEN}}>{{ERROR}}</p>
+                    <p class="form-status" data-form-message role="status" aria-live="polite"></p>
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <input type="hidden" name="role" value="student">
+
+                    <div class="form-field">
+                        <label for="username">Nama pengguna</label>
+                        <input id="username" name="username" type="text"
+                               placeholder="Masukkan nama pengguna"
+                               autocomplete="username" maxlength="100" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="birth_date">Tanggal lahir</label>
+                        <input id="birth_date" name="birth_date" type="date"
+                               min="{{MIN_BIRTH_DATE}}" max="{{MAX_BIRTH_DATE}}" required>
+                    </div>
+
+                    <div class="region-fields" role="group" aria-labelledby="region-fields-title">
+                        <p class="region-fields-title" id="region-fields-title">Asal daerah</p>
+                        <div class="form-field">
+                            <label for="province_id">Provinsi</label>
+                            <select id="province_id" name="province_id" data-region="province" required>
+                                <option value="">Pilih provinsi</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="regency_id">Kabupaten / Kota</label>
+                            <select id="regency_id" name="regency_id" data-region="regency" required disabled>
+                                <option value="">Pilih kabupaten / kota</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="district_id">Kecamatan</label>
+                            <select id="district_id" name="district_id" data-region="district" required disabled>
+                                <option value="">Pilih kecamatan</option>
+                            </select>
+                        </div>
+                        <p class="region-status" data-region-status role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password"
+                               placeholder="Minimal 8 karakter"
+                               autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password_confirmation">Konfirmasi password</label>
+                        <input id="password_confirmation" name="password_confirmation"
+                               type="password" placeholder="Ulangi password"
+                               autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <button class="auth-submit" type="submit">Buat akun</button>
+                    <p class="auth-switch">Sudah punya akun? <a href="{{ROOT_PATH}}index.php">Masuk di sini</a></p>
+                </form>
+            </section>
+        </main>
+    </template>
+
+    <template id="student-home">
+        <header class="site-header">
+            <a class="site-brand" href="{{ROOT_PATH}}index.php?page=home" aria-label="FJ UTBK, beranda">
+                <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="">
+                <span>FJ <strong>COURSE</strong></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigasi pelajar">
+                <a class="site-nav-link is-active" href="{{ROOT_PATH}}index.php?page=home" aria-current="page">Beranda</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=learning">Belajar</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=feedback">Masukan</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=profile">Profil</a>
+            </nav>
+            <div class="site-account">
+                <span class="account-name">{{USERNAME}}</span>
+                <span class="account-role">Pelajar</span>
+                <form class="logout-form js-api-form" action="{{ROOT_PATH}}konesi/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <button class="logout-button" type="submit">Keluar</button>
+                </form>
+            </div>
+        </header>
+        <main class="dashboard-main student-dashboard">
+            <section class="progress-hero" aria-labelledby="progress-welcome">
+                <div>
+                    <p class="progress-hero-eyebrow">RUANG BELAJAR PRIBADI</p>
+                    <h1 id="progress-welcome">Halo, {{USERNAME}}!</h1>
+                    <p>Pantau perkembanganmu, rayakan kemajuan kecil, dan lanjutkan latihan berikutnya.</p>
+                </div>
+                <a class="progress-hero-cta" href="{{ROOT_PATH}}index.php?page=learning">
+                    <span>Lanjutkan belajar</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </section>
+            <section class="progress-panel" data-student-progress aria-labelledby="progress-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="dashboard-eyebrow">RINGKASAN BELAJAR</p>
+                        <h2 id="progress-title">Perkembanganmu</h2>
+                    </div>
+                </div>
+                <p class="progress-status" data-progress-status role="status" aria-live="polite">Memuat progres belajar...</p>
+                <div class="progress-summary" data-progress-summary></div>
+                <div class="progress-grid" data-progress-list></div>
+            </section>
+        </main>
+    </template>
+
+    <template id="student-profile">
+        <header class="site-header">
+            <a class="site-brand" href="{{ROOT_PATH}}index.php?page=home" aria-label="FJ UTBK, beranda">
+                <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="">
+                <span>FJ <strong>COURSE</strong></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigasi pelajar">
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=home">Beranda</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=learning">Belajar</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=feedback">Masukan</a>
+                <a class="site-nav-link is-active" href="{{ROOT_PATH}}index.php?page=profile" aria-current="page">Profil</a>
+            </nav>
+            <div class="site-account">
+                <span class="account-name">{{USERNAME}}</span>
+                <span class="account-role">Pelajar</span>
+                <form class="logout-form js-api-form" action="{{ROOT_PATH}}konesi/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <button class="logout-button" type="submit">Keluar</button>
+                </form>
+            </div>
+        </header>
+        <main class="dashboard-main student-dashboard profile-dashboard">
+            <section class="profile-heading">
+                <div>
+                    <p class="dashboard-eyebrow">AKUN PELAJAR</p>
+                    <h1>Profil saya</h1>
+                    <p>Lihat informasi akun dan perbarui foto profilmu.</p>
+                </div>
+                <a class="profile-back-link" href="{{ROOT_PATH}}index.php?page=home">← Kembali ke beranda</a>
+            </section>
+            <p class="profile-load-status" data-profile-load-status role="status" aria-live="polite">Memuat informasi profil...</p>
+            <section class="profile-card" aria-labelledby="profile-name">
+                <div class="profile-photo-column">
+                    <div class="profile-photo-frame" data-profile-photo-frame>
+                        <span class="profile-photo-fallback" data-profile-photo-fallback aria-hidden="true">{{USERNAME_INITIAL}}</span>
+                        <img data-profile-photo alt="Foto profil pelajar" hidden>
+                    </div>
+                    <span class="profile-photo-caption">Foto profil</span>
+                </div>
+                <div class="profile-details">
+                    <p class="dashboard-eyebrow">INFORMASI AKUN</p>
+                    <h2 id="profile-name" data-profile-username>{{USERNAME}}</h2>
+                    <span class="profile-role-badge">Pelajar</span>
+                    <dl class="profile-info-list">
+                        <div><dt>Tanggal lahir</dt><dd data-profile-birth-date>Memuat...</dd></div>
+                        <div><dt>Asal daerah</dt><dd data-profile-region>Memuat...</dd></div>
+                    </dl>
+                </div>
+            </section>
+            <section class="profile-card profile-photo-editor" aria-labelledby="profile-photo-title">
+                <div class="profile-editor-heading">
+                    <p class="dashboard-eyebrow">FOTO PROFIL</p>
+                    <h2 id="profile-photo-title">Ganti foto profil</h2>
+                    <p>Pilih foto yang jelas. Format JPEG, PNG, atau WebP, maksimal 2 MB.</p>
+                </div>
+                <form class="profile-photo-form js-api-form" data-profile-form
+                      action="{{ROOT_PATH}}index.php?api=profile" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <div class="profile-file-field">
+                        <label for="profile-photo-input">Pilih foto baru</label>
+                        <input id="profile-photo-input" name="profile_photo" type="file"
+                               accept="image/jpeg,image/png,image/webp" data-profile-file required>
+                    </div>
+                    <p class="form-status" data-form-message role="status" aria-live="polite"></p>
+                    <button class="auth-submit profile-save-button" type="submit">Simpan foto</button>
+                </form>
+            </section>
+        </main>
+    </template>
+
+    <template id="student-learning">
+        <header class="site-header">
+            <a class="site-brand" href="{{ROOT_PATH}}index.php?page=home" aria-label="FJ UTBK, beranda">
+                <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="">
+                <span>FJ <strong>COURSE</strong></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigasi pelajar">
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=home">Beranda</a>
+                <a class="site-nav-link is-active" href="{{ROOT_PATH}}index.php?page=learning" aria-current="page">Belajar</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=feedback">Masukan</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=profile">Profil</a>
+            </nav>
+            <div class="site-account">
+                <span class="account-name">{{USERNAME}}</span>
+                <span class="account-role">Pelajar</span>
+                <form class="logout-form js-api-form" action="{{ROOT_PATH}}konesi/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <button class="logout-button" type="submit">Keluar</button>
+                </form>
+            </div>
+        </header>
+        <main class="dashboard-main student-dashboard">
+            <section class="welcome-panel">
+                <p class="dashboard-eyebrow">RUANG BELAJAR UTBK</p>
+                <h1>Semangat belajar, {{USERNAME}}!</h1>
+                <p>Belajar sedikit demi sedikit, pahami konsepnya, lalu uji kemampuanmu lewat latihan.</p>
+                <a class="welcome-cta" href="{{ROOT_PATH}}index.php?page=home">Lihat progres belajar</a>
+            </section>
+            <section class="learning-placeholder learning-app" id="learning-journey" data-learning-app aria-labelledby="learning-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="dashboard-eyebrow">PERJALANAN BELAJAR</p>
+                        <h2 id="learning-title">Materi dan latihan</h2>
+                    </div>
+                </div>
+                <p class="learning-status" data-learning-status role="status" aria-live="polite">Memuat materi...</p>
+                <div data-learning-content hidden>
+                    <div class="subtest-catalog" data-subtest-catalog role="group" aria-label="Pilih subtes UTBK"></div>
+                    <div class="subtest-overview" data-subtest-overview></div>
+                    <div class="topic-list" data-topic-list></div>
+                    <nav class="learning-roadmap" data-learning-roadmap aria-label="Tahapan belajar topik">
+                        <button class="learning-step" type="button" data-learning-step="lesson" aria-pressed="true">
+                            <span class="learning-step-number">01</span>
+                            <span class="learning-step-copy">
+                                <strong>Pelajari materi</strong>
+                                <small data-step-meta="lesson">Memuat bagian materi...</small>
+                            </span>
+                        </button>
+                        <button class="learning-step" type="button" data-learning-step="exercise" aria-pressed="false" disabled>
+                            <span class="learning-step-number">02</span>
+                            <span class="learning-step-copy">
+                                <strong>Latihan soal</strong>
+                                <small data-step-meta="exercise">Selesaikan materi untuk membuka</small>
+                            </span>
+                        </button>
+                        <button class="learning-step" type="button" data-learning-step="discussion" aria-pressed="false" disabled>
+                            <span class="learning-step-number">03</span>
+                            <span class="learning-step-copy">
+                                <strong>Pembahasan</strong>
+                                <small data-step-meta="discussion">Selesaikan semua soal untuk membuka</small>
+                            </span>
+                        </button>
+                        <button class="learning-step" type="button" data-learning-step="tryout" aria-pressed="false" disabled>
+                            <span class="learning-step-number">04</span>
+                            <span class="learning-step-copy">
+                                <strong>Tryout subtes</strong>
+                                <small data-step-meta="tryout">Belum tersedia</small>
+                            </span>
+                        </button>
+                    </nav>
+                    <article class="lesson-content" id="lesson-content" data-lesson-content hidden>
+                        <div class="lesson-heading">
+                            <div>
+                                <p class="dashboard-eyebrow" data-topic-category></p>
+                                <h3 data-topic-title></h3>
+                            </div>
+                            <span class="draft-badge" data-review-status></span>
+                        </div>
+                        <p class="lesson-summary" data-topic-summary></p>
+                        <div class="lesson-sections" data-lesson-sections></div>
+                        <p class="lesson-progress-status" data-lesson-progress role="status" aria-live="polite"></p>
+                        <button class="auth-submit lesson-complete-button" type="button" data-complete-lesson>
+                            Saya selesai mempelajari materi
+                        </button>
+                    </article>
+                    <section class="exercise-content" id="exercise-content" data-exercise-content hidden aria-labelledby="exercise-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">LATIHAN TOPIK</p>
+                                <h3 id="exercise-title">Latihan Fungsi Dasar</h3>
+                            </div>
+                            <span class="exercise-progress" data-exercise-progress></span>
+                        </div>
+                        <p class="exercise-instruction">Simpan jawaban untuk setiap soal. Kamu boleh memperbarui jawaban; pembahasan terbuka setelah semua soal selesai dijawab.</p>
+                        <div class="question-list" data-question-list></div>
+                    </section>
+                    <section class="discussion-content" data-discussion-content hidden aria-labelledby="discussion-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">ULASAN LATIHAN</p>
+                                <h3 id="discussion-title">Pembahasan soal</h3>
+                            </div>
+                            <span class="discussion-score" data-discussion-score></span>
+                        </div>
+                        <p class="discussion-instruction">Tinjau jawabanmu, bandingkan dengan jawaban yang benar, lalu pahami langkah penyelesaiannya.</p>
+                        <div class="discussion-list" data-discussion-list></div>
+                        <button class="auth-submit" type="button" data-new-practice hidden>Mulai paket latihan baru</button>
+                    </section>
+                    <aside class="tryout-lock" data-tryout-lock>
+                        <strong data-tryout-title>Tryout belum tersedia</strong>
+                        <p data-tryout-description>Tryout akan dibuka setelah materi dan bank soal siap.</p>
+                        <button class="auth-submit" type="button" data-start-tryout hidden>Mulai tryout</button>
+                    </aside>
+                    <section class="exercise-content" data-tryout-content hidden aria-labelledby="tryout-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">TRYOUT SUBTES</p>
+                                <h3 id="tryout-title">Tryout</h3>
+                            </div>
+                            <span class="exercise-progress" data-tryout-progress></span>
+                        </div>
+                        <span class="discussion-score" data-tryout-score></span>
+                        <p class="exercise-instruction" data-tryout-timer role="timer" aria-live="polite"></p>
+                        <p class="exercise-instruction" data-tryout-instruction></p>
+                        <div class="question-list" data-tryout-question-list></div>
+                        <div class="discussion-list" data-tryout-review></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </template>
+
+    <template id="student-feedback">
+        <header class="site-header">
+            <a class="site-brand" href="{{ROOT_PATH}}index.php?page=home" aria-label="FJ UTBK, beranda">
+                <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="">
+                <span>FJ <strong>COURSE</strong></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigasi pelajar">
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=home">Beranda</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=learning">Belajar</a>
+                <a class="site-nav-link is-active" href="{{ROOT_PATH}}index.php?page=feedback" aria-current="page">Masukan</a>
+                <a class="site-nav-link" href="{{ROOT_PATH}}index.php?page=profile">Profil</a>
+            </nav>
+            <div class="site-account">
+                <span class="account-name">{{USERNAME}}</span>
+                <span class="account-role">Pelajar</span>
+                <form class="logout-form js-api-form" action="{{ROOT_PATH}}konesi/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <button class="logout-button" type="submit">Keluar</button>
+                </form>
+            </div>
+        </header>
+        <main class="dashboard-main student-dashboard">
+            <section class="suggestion-panel" aria-labelledby="suggestion-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="dashboard-eyebrow">SUARA PELAJAR</p>
+                        <h1 id="suggestion-title">Kirim masukan atau saran</h1>
+                    </div>
+                </div>
+                <form class="suggestion-form js-api-form" action="{{ROOT_PATH}}index.php?api=feedback" method="post">
+                    <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                    <label class="visually-hidden" for="feedback-message">Masukan atau saran</label>
+                    <textarea id="feedback-message" name="message" rows="4" maxlength="2000"
+                              placeholder="Tuliskan masukan atau saran untuk pengembangan FJ Course..." required></textarea>
+                    <div class="suggestion-footer">
+                        <p class="form-status" data-form-message role="status" aria-live="polite"></p>
+                        <button class="auth-submit suggestion-submit" type="submit">Kirim masukan</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </template>
+
+    <template id="admin">
+        <div class="admin-layout">
+            <aside class="admin-sidebar" aria-label="Navigasi admin">
+                <a class="admin-sidebar-brand" href="{{ROOT_PATH}}index.php?page=home" aria-label="FJ Course, beranda admin">
+                    <img src="{{ROOT_PATH}}fjclientserverfile/WhatsApp Image 2026-09-21 at 16.29.17.jpeg" alt="">
+                </a>
+                <nav class="admin-sidebar-nav">
+                    <a class="admin-nav-link is-active" href="#admin-dashboard" aria-current="page">
+                        <span class="admin-nav-icon" aria-hidden="true">▦</span><span>Dashboard</span>
+                    </a>
+                    <a class="admin-nav-link" href="#learning-analytics">
+                        <span class="admin-nav-icon" aria-hidden="true">▤</span><span>Progres</span>
+                    </a>
+                    <a class="admin-nav-link" href="#user-management">
+                        <span class="admin-nav-icon" aria-hidden="true">♙</span><span>Pengguna</span>
+                    </a>
+                    <a class="admin-nav-link" href="#feedback-inbox">
+                        <span class="admin-nav-icon" aria-hidden="true">✉</span><span>Masukan</span>
+                    </a>
+                </nav>
+                <span class="admin-sidebar-caption">FJ COURSE</span>
+            </aside>
+            <div class="admin-workspace">
+                <header class="admin-topbar">
+                    <div>
+                        <p class="dashboard-eyebrow">PANEL ADMINISTRATOR</p>
+                        <h1>Dashboard</h1>
+                    </div>
+                    <div class="admin-profile">
+                        <span class="admin-profile-avatar" aria-hidden="true">A</span>
+                        <span class="admin-profile-name">{{USERNAME}}<small>Administrator</small></span>
+                        <form class="logout-form js-api-form" action="{{ROOT_PATH}}konesi/logout.php" method="post">
+                            <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+                            <button class="logout-button" type="submit">Keluar</button>
+                        </form>
+                    </div>
+                </header>
+                <main class="admin-dashboard" id="admin-dashboard">
+                    <section class="dashboard-intro">
+                        <div>
+                            <h2>Ringkasan pembelajaran</h2>
+                            <p>Pantau perkembangan dan aktivitas belajar pelajar.</p>
+                        </div>
+                        <span class="admin-status"><span aria-hidden="true"></span> Sistem aktif</span>
+                    </section>
+                    <p class="dashboard-error" data-dashboard-error role="alert"></p>
+                    <section class="admin-metrics" aria-label="Statistik progres pelajar">
+                        <article class="admin-metric metric-purple">
+                            <span class="admin-metric-icon" aria-hidden="true">♙</span>
+                            <span class="stat-label">Pelajar terdaftar</span>
+                            <strong data-stat="students">—</strong>
+                            <span class="stat-caption">Akun pembelajar</span>
+                        </article>
+                        <article class="admin-metric metric-blue">
+                            <span class="admin-metric-icon" aria-hidden="true">◉</span>
+                            <span class="stat-label">Pelajar aktif</span>
+                            <strong data-learning-stat="active_students">—</strong>
+                            <span class="stat-caption">Sudah mulai belajar</span>
+                        </article>
+                        <article class="admin-metric metric-pink">
+                            <span class="admin-metric-icon" aria-hidden="true">↗</span>
+                            <span class="stat-label">Rata-rata progres</span>
+                            <strong data-learning-stat="average_lesson_progress">—</strong>
+                            <span class="stat-caption">Materi yang dituntaskan</span>
+                        </article>
+                        <article class="admin-metric metric-orange">
+                            <span class="admin-metric-icon" aria-hidden="true">✓</span>
+                            <span class="stat-label">Akurasi latihan</span>
+                            <strong data-learning-stat="practice_accuracy">—</strong>
+                            <span class="stat-caption">Jawaban benar pelajar</span>
+                        </article>
+                    </section>
+                    <section class="admin-analytics-grid" id="learning-analytics" aria-label="Grafik analitik belajar">
+                        <article class="data-panel admin-chart-panel">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="dashboard-eyebrow">RATA-RATA PROGRES MATERI PER PELAJAR</p>
+                                    <h2>Progres per subtes</h2>
+                                </div>
+                                <span class="panel-note">Persentase materi selesai</span>
+                            </div>
+                            <div class="subtest-progress-chart" data-subtest-chart aria-label="Grafik progres materi per subtes">
+                                <p class="table-empty">Memuat grafik progres...</p>
+                            </div>
+                        </article>
+                        <article class="data-panel admin-donut-panel">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="dashboard-eyebrow">HASIL LATIHAN</p>
+                                    <h2>Akurasi jawaban</h2>
+                                </div>
+                            </div>
+                            <div class="accuracy-donut" data-accuracy-chart role="img" aria-label="Grafik akurasi latihan">
+                                <div class="accuracy-donut-center">
+                                    <strong data-accuracy-percent>—</strong>
+                                    <span>Benar</span>
+                                </div>
+                            </div>
+                            <div class="accuracy-legend">
+                                <span><i class="legend-dot legend-correct"></i>Benar <strong data-correct-count>—</strong></span>
+                                <span><i class="legend-dot legend-incorrect"></i>Salah <strong data-incorrect-count>—</strong></span>
+                                <span class="accuracy-total" data-answered-total>Belum ada jawaban</span>
+                            </div>
+                        </article>
+                    </section>
+                    <section class="admin-detail-grid" aria-label="Aktivitas dan progres tiap pelajar">
+                        <article class="data-panel recent-activity-panel">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="dashboard-eyebrow">AKTIVITAS BELAJAR</p>
+                                    <h2>Aktivitas terbaru</h2>
+                                </div>
+                            </div>
+                            <div class="recent-activity-list" data-recent-activity>
+                                <p class="table-empty">Memuat aktivitas...</p>
+                            </div>
+                        </article>
+                        <article class="data-panel student-progress-panel">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="dashboard-eyebrow">RINCIAN PER PELAJAR</p>
+                                    <h2>Perkembangan individu</h2>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr><th>Pelajar</th><th>Materi selesai</th><th>Latihan</th><th>Akurasi</th></tr>
+                                    </thead>
+                                    <tbody data-student-progress-table>
+                                        <tr><td colspan="4" class="table-empty">Memuat progres pelajar...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </section>
+                    <section class="data-panel" id="user-management" aria-labelledby="users-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">AKUN TERDAFTAR</p>
+                                <h2 id="users-title">Pemantauan pengguna</h2>
+                            </div>
+                            <span class="panel-note">Hanya dapat dilihat</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Nama pengguna</th><th>Peran</th><th>Tanggal lahir</th><th>Asal daerah</th></tr>
+                                </thead>
+                                <tbody data-users-table>
+                                    <tr><td colspan="4" class="table-empty">Memuat data pengguna...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="data-panel" id="feedback-inbox" aria-labelledby="feedback-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">DARI PELAJAR</p>
+                                <h2 id="feedback-title">Kotak masukan</h2>
+                            </div>
+                            <span class="panel-note">Baca masukan</span>
+                        </div>
+                        <div class="feedback-list" data-feedback-list>
+                            <p class="table-empty">Memuat masukan...</p>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </template>
+
+    <div id="direct-access">
+        <script>window.location.replace("index.php");</script>
+        <p>Menuju halaman login. <a href="index.php">Lanjutkan</a></p>
+    </div>
+</body>
+</html>
